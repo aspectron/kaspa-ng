@@ -94,10 +94,7 @@ cfg_if! {
                 let args = once("kaspad".to_string()).chain(args().skip(1).filter(|arg| arg != "--daemon"));//.collect::<Vec<String>>();
                 match NodeArgs::parse(args) {
                     Ok(args) => Args::Kaspad { args : Box::new(args) },
-                    Err(err) => {
-                        println!("{err}");
-                        std::process::exit(1);
-                    }
+                    Err(err) => err.exit(),
                 }
             } else {
 

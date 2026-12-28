@@ -22,11 +22,8 @@ cfg_if! {
 
             kaspa_alloc::init_allocator_with_default_settings();
 
-            // Install the pure-Rust `ring` rustls crypto provider before any TLS
-            // (workflow-http/reqwest or the wRPC client). reqwest 0.13 ships with
-            // `rustls-no-provider`, so a provider must be installed explicitly;
-            // `install_default` is idempotent (no-op if already set).
-            let _ = rustls::crypto::ring::default_provider().install_default();
+            // Initialize TLS before the first market or release request.
+            kaspa_wrpc_client::ensure_crypto_provider();
 
             let body = async {
                 if let Err(err) = kaspa_ng_main(ApplicationContext::default()).await {

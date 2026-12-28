@@ -2,6 +2,7 @@
 name = "kaspa-ng-macros"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 license = "MIT OR Apache-2.0"
 keywords = ["kaspa-ng"]
@@ -16,11 +17,8 @@ proc-macro = true
 
 [dependencies]
 convert_case = "0.11.0"
-parse-variants = "1.0.8"
-proc-macro-error = { version = "1.0.4", default-features = false }
 proc-macro2 = { version = "1.0.106" }
 quote = "1.0.46"
-sha2 = "0.11.0"
 syn = {version="2.0.118",features=["full","fold","extra-traits","parsing","proc-macro"]}
 rand = "0.10"
 

@@ -2,6 +2,7 @@
 name = "kaspa-ng-core"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 authors.workspace = true
 license.workspace = true
@@ -28,7 +29,6 @@ vergen-gitcl = { version = "10.0.1", features = ["build", "cargo", "rustc"] }
 [dependencies]
 kaspa-addresses.workspace = true
 kaspa-bip32.workspace = true
-kaspa-cli.workspace = true
 kaspa-consensus-core.workspace = true
 kaspa-core.workspace = true
 kaspa-metrics-core.workspace = true
@@ -73,10 +73,8 @@ separator.workspace = true
 serde_json.workspace = true
 serde.workspace = true
 slug.workspace = true
-smallvec.workspace = true
 thiserror.workspace = true
 toml.workspace = true
-walkdir.workspace = true
 wasm-bindgen.workspace = true
 wasm-bindgen-futures.workspace = true
 xxhash-rust.workspace = true
@@ -114,6 +112,8 @@ kaspa-core.workspace = true
 kaspa-rpc-service.workspace = true
 kaspa-wrpc-server.workspace = true
 kaspad.workspace = true
+kaspa-cli.workspace = true
+walkdir.workspace = true
 num_cpus.workspace = true
 open.workspace = true
 rlimit.workspace = true

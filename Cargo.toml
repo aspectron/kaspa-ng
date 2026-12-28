@@ -9,7 +9,7 @@ members = [
 default-members = ["app"]
 
 [workspace.package]
-rust-version = "1.91.0"
+rust-version = "1.96.0"
 version = "2.0.1"
 authors = ["ASPECTRON Inc.","Kaspa Developers"]
 license = "PROPRIETARY"
@@ -18,7 +18,6 @@ repository = "https://github.com/aspectron/kaspa-ng"
 
 [workspace.dependencies]
 
-kaspa-ng = { version = "2.0.1", path = "app/", default-features = false }
 kaspa-ng-core = { version = "2.0.1", path = "core/", default-features = false }
 kaspa-ng-macros = { version = "2.0.1", path = "macros/", default-features = false }
 
@@ -128,23 +127,24 @@ egui-notify = { version = "=0.22.0"}
 # kaspa-txscript = { path = "../rusty-kaspa/crypto/txscript" }
 # kaspad = { path = "../rusty-kaspa/kaspad" }
 
-kaspa-addresses = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-alloc = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-bip32 = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-cli = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-consensus-core = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-core = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-metrics-core = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-notify = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-rpc-core = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-rpc-service = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-utils = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-wallet-core = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-wallet-keys = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-wrpc-client = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-wrpc-server = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspa-txscript = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
-kaspad = { git = "https://github.com/aspectron/rusty-kaspa.git", branch = "sigma" }
+# Rusty Kaspa v2.3.0. Keep the node and wallet crates on the same revision.
+kaspa-addresses = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-alloc = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-bip32 = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-cli = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-consensus-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-metrics-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-notify = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-rpc-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-rpc-service = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-utils = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-wallet-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-wallet-keys = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-wrpc-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-wrpc-server = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-txscript = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspad = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 
 # kaspa-addresses = { git = "https://github.com/kaspanet/rusty-kaspa.git", branch = "master" }
 # kaspa-alloc = { git = "https://github.com/kaspanet/rusty-kaspa.git", branch = "master" }
@@ -216,7 +216,6 @@ chrome-sys = "0.2.0"
 chrono = "0.4.45"
 clap = { version = "4.6.1", features = ["derive", "string", "cargo"] }
 convert_case = "0.11.0"
-crypto_box = { version = "0.9.1", features = ["chacha20"] }
 ctrlc = { version = "3.5", features = ["termination"] }
 derivative = "2.2.0"
 downcast = "0.11.0"
@@ -242,7 +241,6 @@ serde = { version = "1", features = ["derive"] }
 serde-wasm-bindgen = "0.6.5"
 serde_json = "1.0.150"
 slug = "0.1.6"
-smallvec = { version = "1.15.2", features = ["serde"] }
 sysinfo = "0.39.5"
 thiserror = "2.0.18"
 tokio = { version = "1", features = ["sync", "rt-multi-thread", "process"] }

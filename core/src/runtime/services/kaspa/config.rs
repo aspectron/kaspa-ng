@@ -155,3 +155,22 @@ cfg_if! {
         }
     }
 }
+
+#[test]
+fn bundled_node_accepts_ng_launch_options() {
+    for &network in Network::iter() {
+        let config = Config::from(NodeSettings {
+            network,
+            ..Default::default()
+        });
+        let in_process = Args::try_from(config.clone()).unwrap();
+        let command = std::iter::once("kaspad".to_string()).chain(config);
+        let daemon = Args::parse(command).unwrap();
+
+        for args in [in_process, daemon] {
+            assert_eq!(args.network(), NetworkId::from(network));
+            assert!(args.utxoindex);
+            assert!(!args.reset_db);
+        }
+    }
+}
