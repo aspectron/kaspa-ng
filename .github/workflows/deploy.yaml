@@ -1,110 +1,18 @@
 name: Build and upload assets
+
 on:
   release:
-    types: [ published ]
+    types: [published]
+
+permissions:
+  contents: write
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        # Linux (gnu/amd64 .deb) on ubuntu, Windows x64, macOS arm64.
-        os: [ ubuntu-22.04, windows-latest, macos-latest ]
-    name: Building, ${{ matrix.os }}
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    steps:
-      - name: Fix CRLF on Windows
-        if: runner.os == 'Windows'
-        run: git config --global core.autocrlf false
-
-      - name: Install desktop dependencies
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt install -y libglib2.0-dev libatk1.0-dev libgtk-3-dev librust-atk-dev
-
-      - name: Checkout sources
-        uses: actions/checkout@v4
-
-      - name: Install Protoc
-        uses: arduino/setup-protoc@v3
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            target/
-          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-
-      - name: Build on Windows
-        if: runner.os == 'Windows'
-        shell: bash
-        run: |
-          mkdir kaspa-ng-${{ github.event.release.tag_name }}-windows-x64 || true
-          cargo build --bin kaspa-ng --release
-          cp target/release/kaspa-ng.exe kaspa-ng-${{ github.event.release.tag_name }}-windows-x64/
-          cargo build --bin kaspa-ng --profile console --features console
-          cp target/release/kaspa-ng.exe kaspa-ng-${{ github.event.release.tag_name }}-windows-x64/kaspa-ng-console.exe
-          archive="kaspa-ng-${{ github.event.release.tag_name }}-windows-x64/kaspa-ng-${{ github.event.release.tag_name }}-windows-x64.zip"
-          asset_name="kaspa-ng-${{ github.event.release.tag_name }}-windows-x64.zip"
-          powershell "Compress-Archive kaspa-ng-${{ github.event.release.tag_name }}-windows-x64/* \"${archive}\""
-          echo "asset_path=${archive}" >> $GITHUB_ENV
-          echo "asset_name=${asset_name}" >> $GITHUB_ENV
-
-      - name: Build on MacOS (arm64)
-        if: |
-          runner.os == 'macOS' &&
-          runner.arch == 'ARM64'
-        run: |
-          cargo build --bin kaspa-ng --release
-          mkdir kaspa-ng-${{ github.event.release.tag_name }}-macos-arm64 || true
-          cp target/release/kaspa-ng kaspa-ng-${{ github.event.release.tag_name }}-macos-arm64/
-          archive="kaspa-ng-${{ github.event.release.tag_name }}-macos-arm64/kaspa-ng-${{ github.event.release.tag_name }}-macos-arm64.zip"
-          asset_name="kaspa-ng-${{ github.event.release.tag_name }}-macos-arm64.zip"
-          zip -r "${archive}" ./kaspa-ng-${{ github.event.release.tag_name }}-macos-arm64/*
-          echo "asset_path=${archive}" >> $GITHUB_ENV
-          echo "asset_name=${asset_name}" >> $GITHUB_ENV
-
-      - name: Build on Linux
-        if: runner.os == 'Linux'
-        run: |
-          cargo build --bin kaspa-ng --release
-          mkdir -p .debpkg/usr/bin
-          cp target/release/kaspa-ng .debpkg/usr/bin/
-
-      - name: Create Linux Debian Package
-        if: runner.os == 'Linux'
-        id: package_debian
-        uses: jiro4989/build-deb-action@v3
-        with:
-          package: kaspa-ng
-          package_root: .debpkg
-          maintainer: ASPECTRON
-          version: ${{ github.ref }} # refs/tags/v*.*.*
-          arch: 'amd64'
-          depends: 'libglib2.0-0, libatk1.0-0, libgtk-3-0'
-          desc: 'Kaspa NG desktop p2p node and wallet'
-
-      - name: Upload Windows asset
-        if: runner.os == 'Windows'
-        shell: bash
-        run: gh release upload "${{ github.event.release.tag_name }}" "${{ env.asset_path }}" --clobber
-
-      - name: Upload macOS asset
-        if: runner.os == 'macOS'
-        run: gh release upload "${{ github.event.release.tag_name }}" "${{ env.asset_path }}" --clobber
-
-      - name: Upload Debian package
-        if: runner.os == 'Linux'
-        run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.package_debian.outputs.file_name }}" --clobber
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    uses: ./.github/workflows/native.yaml
+    with:
+      os: ${{ matrix.os }}

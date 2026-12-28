@@ -1,9 +1,9 @@
 # `Kaspa NG`
 
-[<img alt="github" src="https://img.shields.io/badge/github-aspectron/kaspa--ng-8da0cb?style=for-the-badge&labelColor=555555&color=8da0cb&logo=github" height="20">](https://github.com/aspectron/kaspa-ng)
+[<img alt="github" src="https://img.shields.io/badge/github-elldeeone/kaspa--ng-8da0cb?style=for-the-badge&labelColor=555555&color=8da0cb&logo=github" height="20">](https://github.com/elldeeone/kaspa-ng)
 <img src="https://img.shields.io/badge/platform-native-informational?style=for-the-badge&color=50a0f0" height="20">
 <img src="https://img.shields.io/badge/platform-wasm32-informational?style=for-the-badge&color=50a0f0" height="20">
-<img src="https://img.shields.io/github/actions/workflow/status/aspectron/kaspa-ng/ci.yaml?branch=master&style=for-the-badge" height="20">
+<img src="https://img.shields.io/github/actions/workflow/status/elldeeone/kaspa-ng/ci.yaml?branch=master&style=for-the-badge" height="20">
 
 <p align="center" style="margin:32px auto 0px auto;text-align:center;font-size:10px;color:#888;">
 <img src="https://aspectron.org/images/projects/kaspa-ng-screen-01.png" style="display:block;max-height:320px;max-width:524px;width:524px;height:auto;object-fit:cover;margin: 0px auto 0px auto;"><br/><sup>RUSTY KASPA P2P NODE &bull; KASPA WALLET &bull; BLOCKDAG VISUALIZER</sup></p>
@@ -23,21 +23,25 @@ This software is ideological in nature with a strong focus on architecture and d
 
 You can find more information about this project at [https://aspectron.org/en/projects/kaspa-ng.html](https://aspectron.org/en/projects/kaspa-ng.html).
 
-## Releases
+## Upgrading the integrated node
+
+This fork embeds [Rusty Kaspa 2.3.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0). On first launch with an older UTXO index, the node rebuilds that index from the local consensus database. Kaspa NG passes `--yes`, so the rebuild starts automatically. Allow extra startup time and avoid running two nodes against the same data directory.
+
+## Upstream releases
 
 - You can obtain the latest binary redistributables from the [Releases](https://github.com/aspectron/kaspa-ng/releases) page.
 - You can access the official Web App online at [https://kaspa-ng.org](https://kaspa-ng.org).
 
 ## Building
 
-To build this project, you need to be able to build Rusty Kaspa. If you have not built Rusty Kaspa before, please follow the Rusty Kaspa [build instructions](https://github.com/kaspanet/rusty-kaspa/blob/master/README.md).
+Build from a Git checkout with Rust 1.96 or newer. CI uses Rust 1.100.1. Install the [Rusty Kaspa build prerequisites](https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0/README.md). Cargo builds the pinned node and SDK with the application.
 
 In addition, on linux, you need to install the following dependencies:
 
 #### Ubuntu/Debian:
 ```bash
 sudo apt-get update
-sudo apt-get install libglib2.0-dev libatk1.0-dev libgtk-3-dev librust-atk-dev
+sudo apt-get install clang libclang-dev libgtk-3-dev protobuf-compiler
 ```
 
 #### Fedora:
@@ -45,21 +49,18 @@ sudo apt-get install libglib2.0-dev libatk1.0-dev libgtk-3-dev librust-atk-dev
 sudo dnf install glib2-devel atk-devel gtk3-devel
 ```
 
-Once you have Rusty Kaspa built, you will be able to build and run this project as follows:
-
-### From GitHub repository:
-
 #### Running as Native App
 ```bash
-cargo run --release
+cargo run --locked --release
 ```
 
 #### Running as Web App
 ```bash
-cargo install trunk
-trunk serve --release
+rustup target add wasm32-unknown-unknown
+cargo install trunk --version 0.22.3 --locked
+trunk serve --locked --release
 ```
-Access via [https://localhost:8080](https://localhost:8080)
+Access via [http://localhost:8080](http://localhost:8080)
 
 While the application is a static serve, you can not load it from the local file system due to CORS restrictions. Due to this, a web server is required. This application is designed to be built with [Trunk](https://trunkrs.dev/) and is served from the `dist/` folder.  This is a self-contained client-side application - once the application is loaded, the web server is no longer required.
 

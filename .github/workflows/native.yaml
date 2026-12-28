@@ -1,0 +1,98 @@
+name: Native packages
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
+
+jobs:
+  build:
+    name: Building, ${{ inputs.os }}
+    runs-on: ${{ inputs.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      - name: Build desktop
+        run: cargo build --locked --bin kaspa-ng --release
+
+      - name: Prepare package
+        shell: bash
+        run: |
+          mkdir package
+          cp LICENSE package/
+          version=$(git rev-parse --short HEAD)
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            version="$GITHUB_REF_NAME"
+            [[ "$version" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Package Windows desktop and console
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          cargo build --locked --bin kaspa-ng --profile console --features console
+          cp target/release/kaspa-ng.exe package/
+          cp target/console/kaspa-ng.exe package/kaspa-ng-console.exe
+          if cmp -s package/kaspa-ng.exe package/kaspa-ng-console.exe; then
+            echo "The Windows desktop and console binaries are identical"
+            exit 1
+          fi
+          ./package/kaspa-ng-console.exe --daemon --version
+          echo "PACKAGE_NAME=kaspa-ng-$VERSION-windows-x64" >> "$GITHUB_ENV"
+
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          cp target/release/kaspa-ng package/
+          ./package/kaspa-ng --version
+          ./package/kaspa-ng --daemon --version
+          arch=$(uname -m)
+          echo "PACKAGE_NAME=kaspa-ng-$VERSION-macos-${arch/x86_64/x64}" >> "$GITHUB_ENV"
+
+      - name: Package and test Debian build
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            deb_version=${VERSION#v}
+          else
+            deb_version="0.0.0+git.$VERSION"
+          fi
+          .github/package-deb "$deb_version" package
+          echo "PACKAGE_NAME=kaspa-ng-$VERSION-linux-gnu-amd64" >> "$GITHUB_ENV"
+
+      - name: Upload CI artifacts
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.PACKAGE_NAME }}
+          path: package/
+          if-no-files-found: error
+
+      - name: Archive Windows release
+        if: github.event_name == 'release' && runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path package/* -DestinationPath "$env:PACKAGE_NAME.zip"
+
+      - name: Archive macOS release
+        if: github.event_name == 'release' && runner.os == 'macOS'
+        run: zip -j "$PACKAGE_NAME.zip" package/kaspa-ng package/LICENSE
+
+      - name: Upload release asset
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            gh release upload "$VERSION" package/*.deb --clobber
+          else
+            gh release upload "$VERSION" "$PACKAGE_NAME.zip" --clobber
+          fi

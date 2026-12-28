@@ -1,6 +1,5 @@
 #![allow(dead_code)]
 
-use crate::imports::*;
 use super::*;
 
 pub struct UtxoManager {
@@ -11,8 +10,7 @@ impl UtxoManager {
         Self { }
     }
 
-    pub fn render(&mut self, _core: &mut Core, ui : &mut Ui, rc : &RenderContext) {
-        let RenderContext { account: _, .. } = rc;
+    pub fn render(&mut self, _core: &mut Core, ui : &mut Ui, _rc : &RenderContext) {
 
         egui::ScrollArea::vertical().auto_shrink([false,false]).show(ui, |ui| {
             ui.label(i18n("UTXO Manager"));

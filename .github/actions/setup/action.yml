@@ -1,0 +1,25 @@
+name: Set up Kaspa NG
+description: Install the Rust toolchain and build dependencies
+runs:
+  using: composite
+  steps:
+    - name: Install Linux dependencies
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang libclang-dev libgtk-3-dev gcc-multilib
+
+    - name: Install Rust
+      shell: bash
+      run: |
+        rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+        echo "RUSTUP_TOOLCHAIN=1.100.1" >> "$GITHUB_ENV"
+
+    - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2
+      with:
+        tool: protoc
+
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        key: ${{ runner.os }}-${{ runner.arch }}

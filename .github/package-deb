@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+version=$1
+out=$2
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/root/DEBIAN" "$out"
+install -Dm755 target/release/kaspa-ng "$tmp/root/usr/bin/kaspa-ng"
+install -Dm644 LICENSE "$tmp/root/usr/share/doc/kaspa-ng/copyright"
+cat > "$tmp/root/DEBIAN/control" <<EOF
+Package: kaspa-ng
+Version: $version
+Architecture: amd64
+Maintainer: ${GITHUB_REPOSITORY_OWNER:-Kaspa NG}
+Depends: libglib2.0-0, libatk1.0-0, libgtk-3-0
+Description: Kaspa NG desktop p2p node and wallet
+EOF
+
+deb="$out/kaspa-ng_${version}_amd64.deb"
+dpkg-deb --root-owner-group --build "$tmp/root" "$deb"
+dpkg-deb --extract "$deb" "$tmp/installed"
+"$tmp/installed/usr/bin/kaspa-ng" --version
+"$tmp/installed/usr/bin/kaspa-ng" --daemon --version
+cp target/release/kaspa-ng "$out/"
