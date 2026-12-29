@@ -130,7 +130,7 @@ impl<Value: PartialEq> SelectionPanel<Value> {
         let selected_bg = visuals.selection.bg_fill;
         // let hover_stroke = Stroke::new(1.0, visuals.text_color()); //visuals.window_stroke;
         let frame = Frame::new()
-            .stroke(Stroke::new(1.0, Color32::TRANSPARENT))
+            .stroke(Stroke::new(1.0_f32, Color32::TRANSPARENT))
             .fill(if selected { selected_bg } else { bg_color });
         let mut prepared = frame.begin(ui);
 
@@ -327,7 +327,7 @@ impl<Value: PartialEq> SelectionPanels<Value> {
                 let mut row = 0;
                 let mut col = 0;
                 let mut pressed_cell = None;
-                let default_stroke = Stroke::new(1.0, text_color);
+                let default_stroke = Stroke::new(1.0_f32, text_color);
 
                 for (index, panel) in self.panels.into_iter().enumerate() {
                     let rect = ui.available_rect_before_wrap();

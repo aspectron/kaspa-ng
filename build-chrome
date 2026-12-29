@@ -1,11 +1,9 @@
 #!/bin/bash
-
-# trunk build --config extensions/chrome/Chrome.toml
-cargo fmt --all
+set -euo pipefail
 
 rm -rf ./dist-chrome
 mkdir ./dist-chrome
-mkdir ./dist-chrome/icons
+cp LICENSE ./dist-chrome/
 
 cp -r ./core/resources/icons ./dist-chrome/
 cp ./core/resources/images/kaspa-ng.svg ./dist-chrome/
@@ -18,4 +16,4 @@ cp ./extensions/chrome/background.js ./dist-chrome/
 cp ./extensions/chrome/content-script.js ./dist-chrome/
 cp ./extensions/chrome/api.js ./dist-chrome/
 
-wasm-pack build $@ --target web --out-name kaspa-ng --out-dir ../../dist-chrome ./extensions/chrome/ --features browser-extension
+wasm-pack build "$@" --target web --out-name kaspa-ng --out-dir ../../dist-chrome ./extensions/chrome/ -- --locked --features browser-extension

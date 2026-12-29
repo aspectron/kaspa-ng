@@ -51,17 +51,7 @@ impl ModuleT for Metrics {
             graph_range_from = METRICS_SAMPLES_START;
         }
         
-        if graph_range_to > 0 {
-            graph_range_to = 0;
-        }
-
-        if graph_range_to < METRICS_SAMPLES_START {
-            graph_range_to = METRICS_SAMPLES_START;
-        }
-
-        if graph_range_to > 0 {
-            graph_range_to = 0;
-        }
+        graph_range_to = graph_range_to.clamp(METRICS_SAMPLES_START, 0);
 
         ui.horizontal(|ui|{
             ui.heading(i18n("Metrics"));
@@ -368,7 +358,7 @@ impl Metrics {
                         let line = Line::new("", PlotPoints::Owned(graph_data))
                             .color(graph_color)
                             .style(LineStyle::Solid)
-                            .fill(0.0);
+                            .fill(0.0_f32);
                 
                         plot.show(ui, |plot_ui| {
                             plot_ui.line(line);

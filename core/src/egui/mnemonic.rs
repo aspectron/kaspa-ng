@@ -83,7 +83,7 @@ impl<'render> MnemonicPresenter<'render> {
                     strip.cell(|ui| {
                         ui.vertical(|ui| {
                             Frame::new()
-                                .stroke(Stroke::new(1.0, Color32::from_black_alpha(48)))
+                                .stroke(Stroke::new(1.0_f32, Color32::from_black_alpha(48)))
                                 .fill(Color32::from_black_alpha(32))
                                 .inner_margin(16.)
                                 .outer_margin(0.)
@@ -133,7 +133,7 @@ impl<'render> MnemonicPresenter<'render> {
 
     fn render_word(ui: &mut Ui, word: &str, seq: usize, font_size: f32) {
         Frame::new()
-            .stroke(Stroke::new(1.0, Color32::DARK_GRAY))
+            .stroke(Stroke::new(1.0_f32, Color32::DARK_GRAY))
             .fill(Color32::from_black_alpha(32))
             .inner_margin(Margin {
                 left: 4,

@@ -518,7 +518,7 @@ impl Overview {
             let frame = 
             Frame::new()
                 // .fill(Color32::from_rgb(240,240,240))
-                .stroke(Stroke::new(1.0, theme_color().graph_frame_color))
+                .stroke(Stroke::new(1.0_f32, theme_color().graph_frame_color))
                 // .inner_margin(4.)
                 .inner_margin(Margin { left: 3, right: 3, top: 4, bottom: 4 })
                 .outer_margin(8.)
@@ -551,7 +551,7 @@ impl Overview {
                     // .color(color)
                     .color(graph_color)
                     .style(LineStyle::Solid)
-                    .fill(0.0);
+                    .fill(0.0_f32);
 
                 let plot_result = plot.show(ui, |plot_ui| {
                     plot_ui.line(line);

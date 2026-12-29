@@ -23,6 +23,10 @@ This software is ideological in nature with a strong focus on architecture and d
 
 You can find more information about this project at [https://aspectron.org/en/projects/kaspa-ng.html](https://aspectron.org/en/projects/kaspa-ng.html).
 
+## Upgrading the integrated node
+
+Kaspa NG embeds [Rusty Kaspa 2.3.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0). On first launch with an older UTXO index, the node rebuilds that index from the local consensus database. Kaspa NG passes `--yes`, so the rebuild starts automatically. Allow extra startup time and avoid running two nodes against the same data directory.
+
 ## Releases
 
 - You can obtain the latest binary redistributables from the [Releases](https://github.com/aspectron/kaspa-ng/releases) page.
@@ -30,14 +34,14 @@ You can find more information about this project at [https://aspectron.org/en/pr
 
 ## Building
 
-To build this project, you need to be able to build Rusty Kaspa. If you have not built Rusty Kaspa before, please follow the Rusty Kaspa [build instructions](https://github.com/kaspanet/rusty-kaspa/blob/master/README.md).
+Build from a Git checkout with Rust 1.96 or newer. CI uses Rust 1.100.1. Install the [Rusty Kaspa build prerequisites](https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0/README.md). Cargo builds the pinned node and SDK with the application.
 
 In addition, on linux, you need to install the following dependencies:
 
 #### Ubuntu/Debian:
 ```bash
 sudo apt-get update
-sudo apt-get install libglib2.0-dev libatk1.0-dev libgtk-3-dev librust-atk-dev
+sudo apt-get install clang libclang-dev libgtk-3-dev protobuf-compiler
 ```
 
 #### Fedora:
@@ -45,21 +49,18 @@ sudo apt-get install libglib2.0-dev libatk1.0-dev libgtk-3-dev librust-atk-dev
 sudo dnf install glib2-devel atk-devel gtk3-devel
 ```
 
-Once you have Rusty Kaspa built, you will be able to build and run this project as follows:
-
-### From GitHub repository:
-
 #### Running as Native App
 ```bash
-cargo run --release
+cargo run --locked --release
 ```
 
 #### Running as Web App
 ```bash
-cargo install trunk
-trunk serve --release
+rustup target add wasm32-unknown-unknown
+cargo install trunk --version 0.22.3 --locked
+trunk serve --locked --release
 ```
-Access via [https://localhost:8080](https://localhost:8080)
+Access via [http://localhost:8080](http://localhost:8080)
 
 While the application is a static serve, you can not load it from the local file system due to CORS restrictions. Due to this, a web server is required. This application is designed to be built with [Trunk](https://trunkrs.dev/) and is served from the `dist/` folder.  This is a self-contained client-side application - once the application is loaded, the web server is no longer required.
 

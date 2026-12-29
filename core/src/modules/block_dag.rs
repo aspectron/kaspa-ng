@@ -382,7 +382,7 @@ impl ModuleT for BlockDag {
         let mut lines_vspc = Vec::new();
 
         let daa_range = self.plot_bounds.max()[0] - self.plot_bounds.min()[0];
-        let daa_margin = daa_range.min(128.0).max(32.0);
+        let daa_margin = daa_range.clamp(32.0, 128.0);
         let daa_min = (self.plot_bounds.min()[0] - daa_margin).max(0.0) as u64;
         let daa_max = (self.plot_bounds.max()[0] + daa_margin).max(0.0) as u64;
         
@@ -437,7 +437,7 @@ impl ModuleT for BlockDag {
                             ].into_iter().map(|pt|pt.into()).collect::<Vec<_>>()
                         };
                         if self.settings.show_vspc && level == 0 && *current_vspc && parent_vspc {
-                            lines_vspc.push(Line::new("", PlotPoints::Owned(points)).color(theme_color.block_dag_vspc_connect_color).style(LineStyle::Solid).width(3.0));
+                            lines_vspc.push(Line::new("", PlotPoints::Owned(points)).color(theme_color.block_dag_vspc_connect_color).style(LineStyle::Solid).width(3.0_f32));
                         } else {
                             lines_parent.push(Line::new("", PlotPoints::Owned(points)).color(theme_color.block_dag_parent_connect_color).style(LineStyle::Solid));
                         }
@@ -462,7 +462,7 @@ impl ModuleT for BlockDag {
             Polygon::new("polygon1", points)
                 .name(block.header.hash.to_string())
                 .fill_color(fill_color)
-                .stroke(Stroke::new(1.0, theme_color.block_dag_block_stroke_color))
+                .stroke(Stroke::new(1.0_f32, theme_color.block_dag_block_stroke_color))
                 .style(LineStyle::Solid)
 
             
